@@ -481,31 +481,31 @@ const Contact = () => {
                   </div>
                 </div>
               </motion.div>
+            </motion.div>
 
-              {/* Office Hours */}
-              <motion.div
-                whileHover={{ scale: 1.02 }}
-                className="bg-gradient-to-br from-gray-50 to-white rounded-2xl p-6 shadow-lg border-l-4 border-[#990c28]"
-              >
-                <div className="flex items-center gap-3 mb-4">
-                  <Clock className="w-8 h-8 text-[#990c28]" />
-                  <h3 className="text-xl font-bold text-[#990c28]">Office Hours</h3>
+            {/* Office Hours */}
+            <motion.div
+              whileHover={{ scale: 1.02 }}
+              className="col-span-full bg-gradient-to-br from-gray-50 to-white rounded-2xl p-6 shadow-lg border-l-4 border-[#990c28]"
+            >
+              <div className="flex items-center gap-3 mb-4">
+                <Clock className="w-8 h-8 text-[#990c28]" />
+                <h3 className="text-xl font-bold text-[#990c28]">Office Hours</h3>
+              </div>
+              <div className="space-y-2 text-gray-700">
+                <div className="flex justify-between items-center py-2 border-b border-gray-200">
+                  <span className="font-semibold">Monday - Friday</span>
+                  <span>9:00 AM - 5:00 PM</span>
                 </div>
-                <div className="space-y-2 text-gray-700">
-                  <div className="flex justify-between items-center py-2 border-b border-gray-200">
-                    <span className="font-semibold">Monday - Friday</span>
-                    <span>9:00 AM - 5:00 PM</span>
-                  </div>
-                  <div className="flex justify-between items-center py-2 border-b border-gray-200">
-                    <span className="font-semibold">Saturday</span>
-                    <span>9:00 AM - 2:00 PM</span>
-                  </div>
-                  <div className="flex justify-between items-center py-2">
-                    <span className="font-semibold">Sunday</span>
-                    <span className="text-red-600">Closed</span>
-                  </div>
+                <div className="flex justify-between items-center py-2 border-b border-gray-200">
+                  <span className="font-semibold">Saturday</span>
+                  <span>9:00 AM - 2:00 PM</span>
                 </div>
-              </motion.div>
+                <div className="flex justify-between items-center py-2">
+                  <span className="font-semibold">Sunday</span>
+                  <span className="text-red-600">Closed</span>
+                </div>
+              </div>
             </motion.div>
           </div>
         </div>

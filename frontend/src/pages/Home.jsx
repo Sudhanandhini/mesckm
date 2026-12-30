@@ -1,3 +1,4 @@
+import { library } from '../data/library';
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -1386,7 +1387,7 @@ const Home = () => {
                 >
                   📚
                 </motion.div>
-                <div className="text-3xl font-bold text-[#990c28] mb-1">100K+</div>
+                <div className="text-3xl font-bold text-[#990c28] mb-1">{library.books}</div>
                 <div className="text-gray-600">Books in Library</div>
               </motion.div>
               

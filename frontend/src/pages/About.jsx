@@ -1,3 +1,4 @@
+import { library } from '../data/library';
 import React from 'react';
 import { motion } from 'framer-motion';
 import { 
@@ -33,7 +34,7 @@ const About = () => {
   ];
 
   const facilities = [
-    { icon: BookOpen, title: 'Modern Library', desc: '100,000+ books and digital resources' },
+    { icon: BookOpen, title: 'Modern Library', desc: `${library.books} books and digital resources` },
     { icon: Lightbulb, title: 'Smart Labs', desc: 'Well-equipped science and computer laboratories' },
     { icon: Building2, title: 'Spacious Campus', desc: 'State-of-the-art infrastructure and facilities' },
     { icon: Users, title: 'Expert Faculty', desc: '150+ highly qualified teaching professionals' }

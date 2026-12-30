@@ -1,3 +1,4 @@
+import { library } from '../data/library';
 import React from 'react';
 import { motion } from 'framer-motion';
 import img1 from '../assets/libstaff.jpg';
@@ -63,16 +64,16 @@ const Library = () => {
   ];
 
   const stats = [
-    { icon: BookOpen, count: '15,000+', label: 'Total Books', color: 'from-[#990c28] to-[#c41537]' },
-    { icon: Newspaper, count: '50+', label: 'Journals', color: 'from-[#facc15] to-yellow-600' },
-    { icon: FileText, count: '25+', label: 'Magazines', color: 'from-[#990c28] to-[#c41537]' },
-    { icon: Users, count: '150', label: 'Seating Capacity', color: 'from-[#facc15] to-yellow-600' }
+    { icon: BookOpen, count: library.books, label: 'Total Books', color: 'from-[#990c28] to-[#c41537]' },
+    { icon: Newspaper, count: library.journals, label: 'Journals', color: 'from-[#facc15] to-yellow-600' },
+    { icon: FileText, count: library.magazines, label: 'Magazines', color: 'from-[#990c28] to-[#c41537]' },
+    { icon: Users, count: library.seats, label: 'Seating Capacity', color: 'from-[#facc15] to-yellow-600' }
   ];
 
   const collection = [
-    { title: 'Books', count: '12,138', icon: BookOpen, color: 'from-[#990c28] to-[#c41537]' },
-    { title: 'Journals', count: '48', icon: Newspaper, color: 'from-[#facc15] to-yellow-600' },
-    { title: 'Magazines', count: '82', icon: FileText, color: 'from-[#990c28] to-[#c41537]' }
+    { title: 'Books', count: library.books, icon: BookOpen, color: 'from-[#990c28] to-[#c41537]' },
+    { title: 'Journals', count: library.journals, icon: Newspaper, color: 'from-[#facc15] to-yellow-600' },
+    { title: 'Magazines', count: library.magazines, icon: FileText, color: 'from-[#990c28] to-[#c41537]' }
   ];
 
   const eResources = [
@@ -87,13 +88,14 @@ const Library = () => {
   ];
 
   const facilities = [
-    ['1', 'Total Books', '15,000+'],
-    ['2', 'Journals', '50+'],
-    ['3', 'Magazines', '25+'],
-    ['4', 'Newspapers', '10+'],
+    ['1', 'Total Books', library.books],
+    ['2', 'Journals', library.journals],
+    ['3', 'Magazines', library.magazines],
+    ['4', 'Newspapers', library.newspapers],
     ['5', 'E-Resources', 'Available'],
-    ['6', 'Seating Capacity', '150'],
-    ['7', 'Working Hours', '8:30 AM - 5:30 PM']
+    ['6', 'Seating Capacity', library.seats],
+    ['7', 'Working Hours (Monday - Friday)', library.weekdayHours],
+    ['8', 'Working Hours (Saturday)', library.saturdayHours]
   ];
 
   const rules = [
@@ -464,7 +466,7 @@ const Library = () => {
               <span className="text-[#990c28] font-bold text-sm uppercase tracking-wider">Details</span>
               <div className="h-0.5 w-16 bg-[#990c28]"></div>
             </div>
-            <h2 className="text-5xl font-bold text-[#990c28] mb-4">Library Facilities</h2>
+            <h2 className="text-5xl font-bold text-[#990c28] mb-4">Library Details</h2>
             <motion.div 
               initial={{ scaleX: 0 }}
               whileInView={{ scaleX: 1 }}
@@ -613,8 +615,8 @@ const Library = () => {
             
             <div className="grid md:grid-cols-3 gap-6">
               {[
-                { day: 'Monday - Friday', time: '8:30 AM - 5:30 PM', icon: Calendar },
-                { day: 'Saturday', time: '9:00 AM - 2:00 PM', icon: Clock },
+                { day: 'Monday - Friday', time: library.weekdayHours, icon: Calendar },
+                { day: 'Saturday', time: library.saturdayHours, icon: Clock },
                 { day: 'Sunday & Holidays', time: 'Closed', icon: Info }
               ].map((item, idx) => (
                 <motion.div
@@ -842,7 +844,7 @@ const Library = () => {
               >
                 <div className="flex items-center gap-2">
                   <BookOpen className="w-5 h-5 text-[#facc15]" />
-                  <span>15,000+ Books</span>
+                  <span>{library.books} Books</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Globe className="w-5 h-5 text-[#facc15]" />
@@ -850,7 +852,7 @@ const Library = () => {
                 </div>
                 <div className="flex items-center gap-2">
                   <Users className="w-5 h-5 text-[#facc15]" />
-                  <span>150 Seats</span>
+                  <span>{library.seats} Seats</span>
                 </div>
               </motion.div>
             </motion.div>
